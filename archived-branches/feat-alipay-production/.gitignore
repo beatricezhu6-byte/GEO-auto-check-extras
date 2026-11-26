@@ -1,0 +1,34 @@
+.env
+.env.*
+!.env.example
+
+# Payment certificates and other credentials
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.csr
+
+# Local runtime data
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Local helper binaries and temporary backups
+tools/cloudflared.exe
+*.bak
+*.bak-*
+.DS_Store
+Thumbs.db
+
+# Local visual review captures (production assets stay under assets/ and static/)
+/*.png
+/*.jpg
+/qa/*.png
+/qa/*.jpg

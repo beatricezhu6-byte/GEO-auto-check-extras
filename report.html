@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEO AI 可见性策略报告 · {{BRAND}}</title>
+<style>
+:root{--blue:#a78343;--navy:#171918;--ink:#24221e;--muted:#746d62;--line:#d6cfc3;--soft:#f1ede5;--paper:#fcfbf7;--coral:#7f3038;--coral-soft:#f4e7e5;--good:#2f7064}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ded8cd;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.report{width:min(1480px,100%);min-height:1024px;margin:0 auto;background:var(--paper);display:grid;grid-template-columns:166px minmax(0,1fr);box-shadow:0 36px 110px rgba(39,34,25,.18);border-top:5px solid var(--blue)}
+.rail{background:#151817;border-right:1px solid #30332f;padding:52px 28px 34px;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 5px)}
+.rail-brand{font-family:"Songti SC","SimSun",Georgia,serif;font-weight:900;font-size:17px;line-height:1.72;letter-spacing:1.1px;color:#f4eee2}
+.rail-brand small{display:block;font-family:Arial,sans-serif;font-size:7px;line-height:1.7;letter-spacing:2.2px;color:#84785f;margin-top:10px;font-weight:600}
+.rail-rule{width:28px;border-top:1px solid var(--blue);margin:32px 0}
+.rail-nav{display:grid;gap:26px}
+.rail-nav a{text-decoration:none;color:#838783;font-size:11px;line-height:1.5;padding-left:13px;border-left:1px solid transparent;transition:.2s;letter-spacing:.3px}
+.rail-nav a span{display:block;font-weight:800;margin-bottom:2px}
+.rail-nav a:hover,.rail-nav a.active{color:#d9bb82;border-left-color:var(--blue)}
+.hero,.panel,.evidence-section,.method-section,.strategy-section,.actions,.retest-section{scroll-margin-top:28px}
+.rail-foot{margin-top:auto;color:#626865;font-size:9px;line-height:1.7;letter-spacing:1.8px}
+.main{padding:52px 64px 36px;min-width:0}
+.identity{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;padding-bottom:28px}
+.edition{font-size:8px;letter-spacing:3.2px;color:var(--blue);font-weight:800;margin-bottom:12px;text-transform:uppercase}
+.identity h2{font-family:"Songti SC","SimSun",Georgia,serif;font-size:24px;margin:0 0 9px;letter-spacing:0}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:#777064;font-size:12px}
+.meta b{color:var(--navy)}
+.promise{max-width:290px;border-left:1px solid var(--blue);padding-left:22px;text-align:right;color:#625c53;font-size:11px;line-height:1.8;letter-spacing:.3px}
+.promise small{display:block;margin-top:8px;letter-spacing:2.4px;color:#a08e6b;font-size:8px}
+.category-notice{margin:0 0 22px;padding:12px 15px;border-left:3px solid var(--blue);background:#f3eee4;color:#665b49;font-size:11px;line-height:1.65}.category-notice:empty{display:none}
+.hero{border-top:1px solid #c9bead;padding-top:34px}
+.eyebrow{font-size:9px;letter-spacing:6.5px;color:#90703a;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-family:"Songti SC","SimSun",Georgia,serif;margin:0;color:var(--navy);font-size:60px;line-height:1.06;letter-spacing:-2px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.subtitle{font-size:12px;letter-spacing:8px;color:#70695f;margin-top:14px}
+.overview-index,.section-index{font-size:9px;letter-spacing:2.6px;color:#9a7b44;font-weight:800;text-transform:uppercase}
+.overview-index{margin-top:38px;padding-bottom:10px;border-bottom:1px solid #c9bead}
+.overview{display:grid;grid-template-columns:280px minmax(380px,1fr) 300px;gap:0;margin-top:0;border:1px solid #d3cabd;box-shadow:0 16px 40px rgba(60,49,31,.06)}
+.section{border-top:1px solid var(--navy);padding-top:16px}
+.section-label{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.5px;margin-bottom:12px}
+.overview>.section{border-top:0;background:#171918;padding:28px 26px;color:#f5efe4;position:relative}
+.overview>.section .section-label{color:#d8c198;font-size:10px;letter-spacing:1.1px}
+.score-block{display:flex;align-items:flex-end;gap:7px;padding:10px 4px 8px;overflow:hidden;white-space:nowrap}
+.score{min-width:0;font-family:Georgia,serif;font-size:88px;line-height:.82;color:#f7f2e9;font-weight:700;letter-spacing:-5px;white-space:nowrap}
+.score-unit{flex:0 0 auto;font-family:Georgia,serif;font-size:17px;color:#a8a49d;padding-bottom:6px;white-space:nowrap}
+.score-bar{height:4px;background:#3b3e3c;overflow:hidden;margin:24px 4px 13px}
+.score-bar i{display:block;height:100%;width:{{SCORE_PERCENT}}%;background:var(--coral)}
+.dimension-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.dimension-card{padding:18px;border:1px solid #ddd5c8;background:#fff}.dimension-card small{display:block;color:var(--muted);margin-bottom:8px}.dimension-card b{display:block;font-size:17px;margin-bottom:7px}.dimension-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.score-note{display:flex;justify-content:space-between;color:#8e928f;font-size:10px;padding:0 4px}
+.diagnosis{background:#f4efe6;padding:28px 30px;border-left:0;border-right:1px solid #d7cebf;min-height:236px}
+.diagnosis .tag{display:inline-block;background:var(--coral);color:#fff;font-weight:800;font-size:9px;letter-spacing:1.2px;padding:7px 10px;margin-bottom:17px}
+.diagnosis h3{font-family:"Songti SC","SimSun",Georgia,serif;font-size:28px;line-height:1.38;margin:0 0 13px;color:var(--navy)}
+.diagnosis h3 strong{color:var(--coral)}
+.diagnosis p{font-size:14px;line-height:1.8;color:#52617a;margin:0}
+.benchmark{padding:28px 26px 18px;border-left:0;background:#fffefa}
+.benchmark h3{margin:0 0 18px;font-size:15px}
+.benchmark .big{font-size:12px;font-weight:800;color:#766c5c;line-height:1.3;text-transform:uppercase;letter-spacing:1px}
+.benchmark .big b{display:block;font-family:"Songti SC","SimSun",Georgia,serif;font-size:34px;color:var(--blue);letter-spacing:0;margin-top:7px}
+.benchmark p{color:#7b879b;font-size:12px;line-height:1.6;margin:8px 0 18px}
+.rank-line{height:8px;background:#e5eaf2;position:relative;margin-top:35px}
+.rank-line i{display:block;height:100%;width:{{BENCHMARK_PERCENT}}%;background:var(--blue)}
+.rank-line b{position:absolute;left:calc({{BENCHMARK_PERCENT}}% - 5px);top:-8px;width:12px;height:12px;background:var(--blue);border:3px solid white;box-shadow:0 0 0 1px var(--blue)}
+.rank-captions{display:flex;justify-content:space-between;font-size:10px;color:#8290a4;margin-top:10px}
+.evidence-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;margin-top:34px}
+.panel{border-top:1px solid #bdb3a3;padding-top:14px}
+.panel .section-index,.actions .section-index{margin-bottom:9px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:11px}
+.panel-head h3{font-size:17px;margin:0;color:var(--navy)}
+.panel-head p{margin:0;color:#8a96a9;font-size:10px}
+.platform-table{width:100%;border-collapse:collapse;font-size:12px}
+.platform-table th{text-align:left;background:#eee9df;color:#756d61;padding:8px 10px;font-weight:700}
+.platform-table td{padding:9px 10px;border-bottom:1px solid #e7e0d5}
+.platform-name{font-weight:800;color:#263853}
+.status-bad{color:var(--coral);font-weight:800}.status-good{color:var(--good);font-weight:800}
+.coverage{display:flex;align-items:center;gap:8px}.coverage-track{flex:1;height:7px;background:#e4e9f0}.coverage-track i{display:block;height:100%;background:var(--coral)}
+.levels{display:grid;gap:7px}
+.level{display:grid;grid-template-columns:66px 88px 1fr;min-height:52px;background:#f1ede5;align-items:stretch}
+.level-no{display:grid;place-items:center;background:#ded7cb;color:#615c54;font-size:24px;font-weight:900}
+.level-name{display:grid;place-items:center;color:#625d54;font-size:13px;font-weight:900;border-right:1px solid #fbfaf6}
+.level-copy{padding:8px 13px}.level-copy b{display:block;font-size:13px;color:#41516b;margin-bottom:3px}.level-copy span{font-size:10px;color:#7d899b;line-height:1.45}
+.level.alert{background:var(--coral-soft)}.level.alert .level-no{background:var(--coral);color:white}.level.alert .level-name,.level.alert .level-copy b{color:#8d343a}
+.strategy-section,.actions{margin-top:42px;border-top:1px solid #c8beaf;padding-top:16px}
+.strategy-lead{display:grid;grid-template-columns:.82fr 1.18fr;border:1px solid #cfc5b6;margin-top:12px;background:#fffefa}
+.strategy-verdict{padding:25px 27px;background:#1b1d1c;color:#eee7da}.strategy-verdict small{display:block;color:#c8a96d;font-size:9px;letter-spacing:2px;margin-bottom:12px}.strategy-verdict p{font-family:"Songti SC","SimSun",Georgia,serif;font-size:20px;line-height:1.65;margin:0}
+.gap{padding:24px 27px}.gap small{display:block;color:#9b8154;font-size:9px;letter-spacing:1.7px}.gap h4{font-family:"Songti SC","SimSun",Georgia,serif;font-size:20px;margin:8px 0;color:var(--navy)}.gap p{color:#6f685d;font-size:12px;line-height:1.75;margin:0}.brand-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.brand-chips span{border:1px solid #d7cbb9;padding:5px 8px;font-size:9px;color:#705e40;background:#f7f2e9}
+.decision-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d8d0c3;border-top:0;background:#fffefa}.decision-point{padding:18px 20px;border-left:1px solid #ded6c9}.decision-point:first-child{border-left:0}.decision-point small{display:block;color:#9b7d46;font-size:9px;font-weight:800;letter-spacing:1.6px}.decision-point b{display:block;margin-top:8px;color:var(--navy);font-size:12px;line-height:1.65}.decision-point p{margin:7px 0 0;color:#746e64;font-size:10px;line-height:1.65}
+.strategy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.strategy-card{border:1px solid #d8d0c3;background:#f8f5ee;padding:18px}.strategy-card>small{display:block;color:#987944;font-size:9px;letter-spacing:1.8px;margin-bottom:5px}.strategy-card>h4{font-family:"Songti SC","SimSun",Georgia,serif;font-size:17px;margin:0 0 12px;color:var(--navy)}
+.prescription{display:grid;grid-template-columns:27px 1fr;gap:9px;border-top:1px solid #ded6c9;padding:10px 0}.prescription:first-of-type{border-top:0}.prescription>span{font-family:Georgia,serif;color:#a78343;font-size:16px}.prescription b{font-size:11px;color:#333a42}.prescription p{font-size:10px;line-height:1.55;color:#746e64;margin:3px 0 0}
+.prescription-detail{display:grid;grid-template-columns:48px 1fr;gap:6px;margin-top:7px;padding-top:7px;border-top:1px dotted #d8d0c3}.prescription-detail em{color:#9a7a43;font-size:8px;font-style:normal;font-weight:800}.prescription-detail span{color:#665f55;font-size:9px;line-height:1.55}
+.action-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px}
+.action{padding:0 22px;border-left:1px solid var(--line);min-height:132px}.action:first-child{padding-left:0;border-left:0}.action:last-child{padding-right:0}
+.action-head{display:flex;gap:12px;align-items:flex-start}.action-no{font-family:Georgia,serif;font-size:31px;color:var(--blue);font-weight:700;line-height:1}.action h4{font-family:"Songti SC","SimSun",Georgia,serif;font-size:15px;line-height:1.45;margin:0;color:var(--navy)}
+.action p{font-size:11px;line-height:1.65;color:#65738a;margin:10px 0}
+.action-standard{display:grid;gap:7px;margin:12px 0;padding:10px 0;border-top:1px solid #ded6c9;border-bottom:1px solid #ded6c9}.action-standard>div{display:grid;grid-template-columns:55px 1fr;gap:7px}.action-standard small{color:#92743e;font-size:8px;font-weight:800}.action-standard span{color:#615c53;font-size:9px;line-height:1.55}.action-metrics{display:flex;gap:18px;padding-top:2px}.metric small{display:block;color:#8794a8;font-size:9px}.metric b{display:block;color:var(--blue);font-size:17px;margin-top:2px}.metric-wide{flex:1}.metric-wide b{font-family:inherit;font-size:11px;line-height:1.45}
+.evidence-section,.method-section,.retest-section{margin-top:42px;border-top:1px solid #c8beaf;padding-top:16px}
+.evidence-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.evidence-card{border:1px solid #d6cec1;background:#fffefa;padding:20px;min-width:0;box-shadow:0 10px 30px rgba(66,54,35,.04)}
+.evidence-card:last-child:nth-child(odd){grid-column:1/-1}
+.evidence-card.historical{background:#f3eee4}
+.evidence-meta{display:flex;justify-content:space-between;gap:16px;color:#95866c;font-size:9px;letter-spacing:.6px}
+.evidence-card h4{font-family:"Songti SC","SimSun",Georgia,serif;font-size:18px;margin:12px 0 8px;color:var(--navy)}
+.evidence-status{display:inline-block;padding:5px 8px;background:#eee6d8;color:#775f36;font-size:10px;font-weight:800;margin-bottom:12px}
+.qa{border-top:1px solid #e5ded2;padding-top:10px;margin-top:8px}.qa b{font-size:10px;color:#6f6659;letter-spacing:1px}.qa p{font-size:12px;line-height:1.75;color:#4f4b44;margin:6px 0 0;overflow-wrap:anywhere}
+.qa.answer{max-height:none;overflow:visible}.history-note{font-size:10px;line-height:1.65;color:#857a69;margin-top:12px}
+.method-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid #d8d0c3;margin-top:12px}
+.method-copy{padding:22px 24px}.method-copy h4{font-family:"Songti SC","SimSun",Georgia,serif;font-size:18px;margin:0 0 12px}.method-copy ol{padding-left:18px;margin:0;color:#5d594f;font-size:12px;line-height:1.9}
+.method-stats{display:grid;grid-template-columns:repeat(2,1fr);background:#1b1d1c;color:#f5efe4}.method-stat{padding:20px;border:1px solid #303330}.method-stat small{display:block;color:#aaa393;font-size:9px;letter-spacing:1px}.method-stat b{display:block;color:#d4b06e;font-size:22px;margin-top:8px}.method-caveat{grid-column:1/-1;padding:13px 18px;color:#aaa393;font-size:10px;line-height:1.6}
+.retest-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d8d0c3;margin-top:12px}.retest-item{padding:18px;border-left:1px solid #d8d0c3}.retest-item:first-child{border-left:0}.retest-item small{display:block;color:#96876d;font-size:9px;letter-spacing:1px}.retest-item b{display:block;font-size:14px;color:var(--navy);margin:7px 0}.retest-item p{font-size:10px;line-height:1.6;color:#756f65;margin:0}
+.footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #cfc6b9;margin-top:34px;padding-top:17px;color:#81796d;font-size:8px;letter-spacing:.7px;text-transform:uppercase}
+.toolbar{position:fixed;right:24px;bottom:24px;display:flex;gap:8px;z-index:4}.toolbar a,.toolbar button{border:0;background:#1b1d1c;color:white;padding:12px 17px;font-weight:800;font-size:11px;cursor:pointer;text-decoration:none;box-shadow:0 9px 26px rgba(35,31,23,.20)}.toolbar button.primary{background:var(--blue);color:#1b1d1c}
+@media(max-width:1050px){.report{grid-template-columns:1fr}.rail{display:none}.main{padding:28px}.overview{grid-template-columns:1fr 1fr}.benchmark{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.evidence-grid{grid-template-columns:1fr}.hero h1{font-size:46px}.decision-grid,.strategy-grid{grid-template-columns:1fr}.decision-point{border-left:0;border-top:1px solid #ded6c9}.decision-point:first-child{border-top:0}.action-list{grid-template-columns:1fr}.action{border-left:0;border-top:1px solid var(--line);padding:16px 0;min-height:auto}}
+@media(max-width:640px){body{background:var(--paper)}.main{padding:20px 18px}.identity{display:block}.promise{display:none}.hero h1{font-size:32px;line-height:1.16;letter-spacing:-1px}.hero h1 em{display:block;font-size:26px;margin-bottom:4px}.subtitle{letter-spacing:2px;line-height:1.7}.overview{grid-template-columns:1fr}.overview>.section{padding:25px 24px 28px}.score{font-size:82px}.diagnosis{border-right:0}.diagnosis h3{font-size:22px}.benchmark{grid-column:auto;padding:24px}.level{grid-template-columns:55px 72px 1fr}.dimension-grid{grid-template-columns:1fr 1fr}.strategy-lead,.evidence-list,.method-grid,.retest-grid{grid-template-columns:1fr}.method-stats{grid-template-columns:1fr 1fr}.retest-item{border-left:0;border-top:1px solid #d8d0c3}.retest-item:first-child{border-top:0}.toolbar{position:static;margin:0 18px 18px;background:var(--paper);padding:12px 0 0;justify-content:flex-end;border-top:1px solid #ddd5c8}.toolbar a{display:none}.toolbar button{box-shadow:none;width:100%}}
+@media print{body{background:#fff}.report{width:100%;box-shadow:none}.rail,.toolbar{display:none}.report{display:block}.main{padding:20px 28px}.hero h1{font-size:44px}.overview{grid-template-columns:260px 1fr 280px}.action,.panel,.section,.evidence-card{break-inside:avoid}.footer{margin-top:14px}}
+/* ===== GEO Paper / Signal：中性纸感 + 单一信号蓝 ===== */
+:root{--blue:#2c6bd4;--navy:#1f2d3a;--ink:#273743;--muted:#6b7a87;--line:#d9e1e7;--soft:#f3f6f8;--paper:#fcfdfe;--coral:#bd625c;--coral-soft:#faeeec;--good:#2d7768}
+body{background:#edf1f4;color:var(--ink)}
+.report{background:var(--paper);border-top-color:var(--blue);box-shadow:0 26px 72px rgba(35,53,67,.12)}
+.rail{background:#f5f8fa;border-right-color:#dce5eb}.rail-brand{color:#263a4b}.rail-brand small{color:#8a9aa6}.rail-rule{border-top-color:var(--blue)}.rail-nav a{color:#71818c}.rail-nav a:hover,.rail-nav a.active{color:var(--blue);border-left-color:var(--blue)}.rail-foot{color:#9aa7b1}
+.edition,.overview-index,.section-index{color:var(--blue)}.meta{color:#75838e}.meta b,.hero h1,.section-label,.panel-head h3,.strategy-card>h4,.action h4,.evidence-card h4,.gap h4,.retest-item b{color:var(--navy)}.promise{color:#71808c}.promise small{color:#8ba0b2}.category-notice{background:#f4f8fb;border-left-color:var(--blue);color:#586c7e}.hero{border-top-color:#d4dfe7}.eyebrow{color:#6d90b0}.subtitle{color:#77838d}.overview-index{border-bottom-color:#d4dfe7}
+.overview{border-color:#d9e2e8;box-shadow:0 12px 28px rgba(36,54,68,.045)}.overview>.section{background:#f0f5f8;color:#243a4f}.overview>.section .section-label{color:#47789e}.score{color:#273d52}.score-unit{color:#7b8d9d}.score-bar{background:#d8e3eb}.score-bar i{background:var(--coral)}.score-note{color:#8292a0}.diagnosis{background:#f7fafc;border-right-color:#d9e2e8}.diagnosis .tag{background:var(--blue)}.diagnosis h3{color:var(--navy)}.diagnosis h3 strong{color:var(--coral)}.diagnosis p{color:#607284}.benchmark{background:#fff}.benchmark .big{color:#71808d}.benchmark .big b{color:var(--blue)}.benchmark p{color:#8292a0}.rank-line,.coverage-track{background:#e4ecf2}.rank-line i,.rank-line b{background:var(--blue)}.rank-line b{box-shadow:0 0 0 1px var(--blue)}.rank-captions{color:#8997a3}
+.panel{border-top-color:#d5dfe6}.platform-table th{background:#eef3f7;color:#667785}.platform-table td{border-bottom-color:#e4ebf0}.platform-name{color:#344f68}.level{background:#f2f6f8}.level-no{background:#e3ebf0;color:#617484}.level-name{color:#607383;border-right-color:#fff}.level-copy b{color:#455f77}.level-copy span{color:#8293a2}.level.alert{background:var(--coral-soft)}.level.alert .level-no{background:var(--coral)}.level.alert .level-name,.level.alert .level-copy b{color:#9d4d49}
+.strategy-section,.actions,.evidence-section,.method-section,.retest-section{border-top-color:#d4dfe7}.strategy-lead{border-color:#d9e2e8;background:#fff}.strategy-verdict{background:#f1f6f9;color:#31495f}.strategy-verdict small{color:#5682aa}.gap small,.strategy-card>small{color:#618bb0}.gap p{color:#6f7d88}.brand-chips span{border-color:#d8e3ea;color:#607d96;background:#f6f9fb}.strategy-card{border-color:#dbe4ea;background:#f8fafb}.prescription{border-top-color:#e1e8ed}.prescription>span,.action-no,.metric b{color:var(--blue)}.prescription b{color:#3d5365}.prescription p{color:#74818c}.action{border-left-color:#d9e2e8}.action p{color:#6d7e8b}.action-metrics{border-top-color:#e1e8ed}.metric small{color:#8998a4}
+.evidence-card{border-color:#d9e2e8;background:#fff;box-shadow:0 8px 20px rgba(43,61,75,.035)}.evidence-card.historical{background:#f5f8fa}.evidence-meta{color:#8c9ba7}.evidence-status{background:#edf4f9;color:#4f7da5}.qa{border-top-color:#e4ebf0}.qa b{color:#657583}.qa p{color:#536674}.history-note{color:#7e8d99}.method-grid,.retest-grid{border-color:#d9e2e8}.method-copy ol{color:#5e6d78}.method-stats{background:#f2f6f8;color:#2d455b}.method-stat{border-color:#dbe5ec}.method-stat small,.method-caveat{color:#7b8f9f}.method-stat b{color:var(--blue)}.retest-item{border-left-color:#d9e2e8}.retest-item small{color:#8494a1}.retest-item p{color:#74828d}.footer{border-top-color:#d9e2e8;color:#81909c}.toolbar a,.toolbar button{background:#fff;color:#4b6275;box-shadow:0 8px 18px rgba(43,61,75,.1);border:1px solid #d6e1e8}.toolbar button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* ===== Private Advisory：报告独立采用黑金红体系 ===== */
+:root{--blue:#b8904e;--navy:#171715;--ink:#29261f;--muted:#756d61;--line:#d8cfbe;--soft:#f2ede3;--paper:#fffdf8;--coral:#942d37;--coral-soft:#f4e7e4;--good:#326c5c}
+body{background:#dfd8cb;color:var(--ink)}.report{background:var(--paper);border-top-color:var(--blue);box-shadow:0 36px 110px rgba(39,34,25,.18)}.rail{background:#171817;border-right-color:#30312e}.rail-brand{color:#f4eee2}.rail-brand small{color:#958466}.rail-rule{border-top-color:var(--blue)}.rail-nav a{color:#96928a}.rail-nav a:hover,.rail-nav a.active{color:#dbc18d;border-left-color:var(--blue)}.rail-foot{color:#72736e}.edition,.overview-index,.section-index{color:#a98445}.meta{color:#766f63}.meta b,.hero h1,.section-label,.panel-head h3,.strategy-card>h4,.action h4,.evidence-card h4,.gap h4,.retest-item b{color:var(--navy)}.promise{color:#655d52}.promise small{color:#a08e6b}.category-notice{background:#f5efe5;border-left-color:var(--blue);color:#665b49}.hero{border-top-color:#cfc3b2}.eyebrow{color:#94733a}.subtitle{color:#746d62}.overview-index{border-bottom-color:#cfc3b2}.overview{border-color:#d5cab9;box-shadow:0 16px 40px rgba(60,49,31,.06)}.overview>.section{background:#181918;color:#f5efe4}.overview>.section .section-label{color:#ddc89d}.score{color:#f7f2e9}.score-unit{color:#aaa49b}.score-bar{background:#3b3d3a}.score-bar i{background:var(--coral)}.score-note{color:#969993}.diagnosis{background:#f5efe5;border-right-color:#d7cdbc}.diagnosis .tag{background:var(--coral)}.diagnosis h3{color:var(--navy)}.diagnosis h3 strong{color:var(--coral)}.diagnosis p{color:#5f6370}.benchmark{background:#fffefa}.benchmark .big{color:#766c5c}.benchmark .big b{color:var(--blue)}.benchmark p{color:#78808d}.rank-line,.coverage-track{background:#e8e2d7}.rank-line i,.rank-line b{background:var(--blue)}.rank-line b{box-shadow:0 0 0 1px var(--blue)}.panel{border-top-color:#c8beaf}.platform-table th{background:#eee8dc;color:#756d61}.platform-table td{border-bottom-color:#e8e0d3}.platform-name{color:#342e25}.level{background:#f1ede5}.level-no{background:#ddd5c8;color:#625c54}.level-name{color:#625d54;border-right-color:#fbfaf6}.level-copy b{color:#4c4539}.level-copy span{color:#7d766b}.level.alert{background:var(--coral-soft)}.level.alert .level-no{background:var(--coral)}.level.alert .level-name,.level.alert .level-copy b{color:#862e36}.strategy-section,.actions,.evidence-section,.method-section,.retest-section{border-top-color:#c8beaf}.strategy-lead{border-color:#cfc5b6;background:#fffefa}.strategy-verdict{background:#1b1d1c;color:#eee7da}.strategy-verdict small{color:#d2b274}.gap small,.strategy-card>small{color:#9b7d46}.gap p{color:#6f685d}.brand-chips span{border-color:#d7cbb9;color:#705e40;background:#f7f2e9}.strategy-card{border-color:#d8d0c3;background:#f8f5ee}.prescription{border-top-color:#ded6c9}.prescription>span,.action-no,.metric b{color:#a78343}.prescription b{color:#333a42}.prescription p{color:#746e64}.action{border-left-color:#d9d0c3}.action p{color:#6a6670}.action-metrics{border-top-color:#ded6c9}.metric small{color:#888276}.evidence-card{border-color:#d6cec1;background:#fffefa;box-shadow:0 10px 30px rgba(66,54,35,.04)}.evidence-card.historical{background:#f3eee4}.evidence-meta{color:#95866c}.evidence-status{background:#eee6d8;color:#775f36}.qa{border-top-color:#e5ded2}.qa b{color:#6f6659}.qa p{color:#4f4b44}.history-note{color:#857a69}.method-grid,.retest-grid{border-color:#d8d0c3}.method-copy ol{color:#5d594f}.method-stats{background:#1b1d1c;color:#f5efe4}.method-stat{border-color:#303330}.method-stat small,.method-caveat{color:#aaa393}.method-stat b{color:#d4b06e}.retest-item{border-left-color:#d8d0c3}.retest-item small{color:#96876d}.retest-item p{color:#756f65}.footer{border-top-color:#cfc6b9;color:#81796d}.toolbar a,.toolbar button{background:#1b1d1c;color:#fff;border-color:#1b1d1c;box-shadow:0 9px 26px rgba(35,31,23,.20)}.toolbar button.primary{background:var(--blue);color:#171715;border-color:var(--blue)}
+/* Official contact — keeps the report's advisory visual language */
+.contact-section{display:grid;grid-template-columns:minmax(0,1fr) 188px;gap:38px;align-items:center;margin-top:42px;padding:30px 32px;background:#191a18;color:#f4eee2;border-top:3px solid var(--blue);break-inside:avoid}
+.contact-kicker{color:#d2b274;font-size:9px;font-weight:800;letter-spacing:2.4px}.contact-copy h3{margin:10px 0 12px;color:#f4eee2;font-family:"Songti SC","SimSun",Georgia,serif;font-size:25px;line-height:1.35}.contact-copy>p{max-width:650px;margin:0;color:#aaa69e;font-size:12px;line-height:1.8}
+.contact-services{display:flex;gap:0;margin-top:21px;border-top:1px solid #343632;border-bottom:1px solid #343632}.contact-services span{flex:1;padding:12px 13px;border-right:1px solid #343632;color:#d7d0c5;font-size:10px}.contact-services span:last-child{border-right:0}.contact-company{margin-top:16px;color:#797b76;font-size:9px;letter-spacing:.5px}
+.contact-qr{display:block;padding:10px;background:#fff;text-decoration:none}.contact-qr img{display:block;width:100%;height:auto}.contact-qr small{display:block;padding:9px 4px 1px;color:#584e40;font-size:9px;font-weight:800;letter-spacing:.8px;text-align:center}
+@media(max-width:640px){.contact-section{grid-template-columns:1fr;padding:24px 21px;gap:23px}.contact-copy h3{font-size:21px}.contact-services{display:grid;grid-template-columns:1fr}.contact-services span{border-right:0;border-bottom:1px solid #343632}.contact-services span:last-child{border-bottom:0}.contact-qr{width:190px;max-width:100%;margin:0 auto}}
+.mobile-report-nav{display:none}
+@media(max-width:1050px){
+ .mobile-report-nav{position:sticky;z-index:30;top:0;display:flex;gap:7px;overflow-x:auto;margin:-28px -28px 24px;padding:10px 14px;border-bottom:1px solid #ded6c9;background:rgba(255,253,248,.96);box-shadow:0 6px 18px rgba(44,38,28,.06);scrollbar-width:none;backdrop-filter:blur(12px)}
+ .mobile-report-nav::-webkit-scrollbar{display:none}.mobile-report-nav a{flex:0 0 auto;padding:8px 10px;border:1px solid #ddd4c6;background:#fffefa;color:#6c655b;font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}.mobile-report-nav a.active{border-color:var(--blue);background:#1b1d1c;color:#f3e9d7}
+ .hero,.panel,.evidence-section,.method-section,.strategy-section,.actions,.retest-section,.contact-section{scroll-margin-top:68px}
+}
+@media(max-width:640px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}.report{display:block;width:100%;max-width:100%;min-height:0;margin:0;border-top-width:4px;box-shadow:none}.main{width:100%;max-width:100%;min-width:0;padding:17px 15px 24px}
+ .mobile-report-nav{margin:-17px -15px 18px;padding:9px 12px}.mobile-report-nav a{padding:7px 9px;font-size:9px}
+ .identity{padding-bottom:20px}.identity>div:first-child{min-width:0}.edition{font-size:7px;line-height:1.7;letter-spacing:2.1px;overflow-wrap:anywhere}.identity h2{font-size:22px;line-height:1.3;overflow-wrap:anywhere}.meta{display:grid;grid-template-columns:1fr;gap:5px;font-size:10px}.meta span{display:block;min-width:0;overflow-wrap:anywhere}
+ .category-notice{padding:11px 12px;font-size:10px}.hero{padding-top:25px}.eyebrow{font-size:8px;line-height:1.7;letter-spacing:2.2px;overflow-wrap:anywhere}.hero h1{font-size:30px;line-height:1.17;letter-spacing:-.7px}.hero h1 em{font-size:24px}.subtitle{margin-top:11px;font-size:10px;line-height:1.7;letter-spacing:1.2px;overflow-wrap:anywhere}.overview-index,.section-index{font-size:8px;line-height:1.7;letter-spacing:1.2px;overflow-wrap:anywhere}.overview-index{margin-top:25px}
+ .overview>.section{padding:22px 18px 24px}.overview>.section .section-label{font-size:9px}.score-block{gap:5px;padding:9px 0 7px}.score{font-size:72px;letter-spacing:-3px}.score-unit{font-size:15px;padding-bottom:4px}.score-bar{margin:19px 0 11px}.score-note{gap:10px;padding:0;font-size:8px}
+ .diagnosis,.benchmark{min-width:0;padding:22px 18px}.diagnosis h3{font-size:20px;line-height:1.45;overflow-wrap:anywhere}.diagnosis p{font-size:12px;line-height:1.75}.benchmark .big b{font-size:29px}
+ .evidence-grid{gap:24px;margin-top:28px}.panel-head{display:block}.panel-head h3{font-size:16px;line-height:1.45}.panel-head p{margin-top:6px;line-height:1.55}.platform-table{table-layout:fixed;font-size:10px}.platform-table th,.platform-table td{padding:8px 6px;overflow-wrap:anywhere}.coverage{display:block}.coverage-track{margin-top:6px}
+ .level{grid-template-columns:43px 57px minmax(0,1fr);min-height:0}.level-no{font-size:17px}.level-name{font-size:10px;text-align:center}.level-copy{min-width:0;padding:8px 9px}.level-copy b{font-size:11px;overflow-wrap:anywhere}.level-copy span{font-size:9px;overflow-wrap:anywhere}
+ .strategy-section,.actions,.evidence-section,.method-section,.retest-section{margin-top:34px}.strategy-verdict,.gap,.method-copy{padding:20px 17px}.strategy-verdict p{font-size:18px}.strategy-card,.evidence-card{padding:16px}.evidence-meta{display:grid;gap:4px}.qa p{font-size:11px}.method-stats{grid-template-columns:1fr 1fr}.method-stat{padding:16px 13px}.method-stat b{font-size:19px}
+ .action{padding:16px 0}.action p{font-size:11px}.retest-item{padding:16px}.footer{display:grid;gap:7px;font-size:7px;line-height:1.6}.contact-copy>p{font-size:11px}.contact-company{line-height:1.6}
+}
+@media(max-width:360px){.main{padding-left:12px;padding-right:12px}.mobile-report-nav{margin-left:-12px;margin-right:-12px}.score{font-size:65px}.level{grid-template-columns:40px 52px minmax(0,1fr)}}
+@media print{.contact-section{grid-template-columns:1fr 145px;margin-top:24px;padding:21px 23px}.contact-copy h3{font-size:20px}.contact-services span{padding:9px}.contact-qr{padding:7px}}
+/* 报告文字规范：统一中文字体、字号层级与字距 */
+:root{--report-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+body,.rail-brand,.rail-brand small,.identity h2,.hero h1,.score,.score-unit,.diagnosis h3,.benchmark .big b,.strategy-verdict p,.gap h4,.strategy-card>h4,.prescription>span,.action-no,.action h4,.evidence-card h4,.method-copy h4,.contact-copy h3{font-family:var(--report-font)}
+.rail-brand{font-size:16px;line-height:1.55;letter-spacing:.4px}.rail-brand small{font-size:9px;line-height:1.6;letter-spacing:1px}
+.edition{font-size:10px;letter-spacing:1.6px}.identity h2{font-size:24px;line-height:1.35}.promise small{font-size:9px;letter-spacing:1px}
+.eyebrow{font-size:10px;letter-spacing:2px}.hero h1{font-size:54px;line-height:1.1;letter-spacing:-1.5px}.subtitle{font-size:13px;line-height:1.7;letter-spacing:2px}
+.overview-index,.section-index{font-size:10px;line-height:1.6;letter-spacing:1.3px;text-transform:none}.section-label{font-size:11px;letter-spacing:.6px}
+.score{font-size:84px;letter-spacing:-4px}.score-unit{font-size:17px}.score-note{font-size:10px}.diagnosis .tag{font-size:10px;letter-spacing:.6px}.diagnosis h3{font-size:26px;line-height:1.45}.diagnosis p{font-size:13px}
+.benchmark .big{font-size:11px;letter-spacing:.5px;text-transform:none}.benchmark .big b{font-size:32px}.panel-head h3{font-size:18px}.panel-head p{font-size:11px;line-height:1.6}
+.level-no{font-size:20px}.strategy-verdict small,.gap small,.strategy-card>small,.contact-kicker{font-size:10px;letter-spacing:1px}.strategy-verdict p{font-size:18px}.gap h4{font-size:19px}.strategy-card>h4{font-size:17px}.action-no{font-size:29px}.action h4{font-size:15px}.evidence-card h4,.method-copy h4{font-size:18px}.retest-item small{font-size:9px;letter-spacing:.5px}.contact-copy h3{font-size:24px}.footer{font-size:9px;line-height:1.6;letter-spacing:.2px;text-transform:none}
+@media(max-width:640px){.edition{font-size:9px;letter-spacing:1px}.identity h2{font-size:21px}.eyebrow{font-size:9px;letter-spacing:1.2px}.hero h1{font-size:30px;letter-spacing:-.5px}.hero h1 em{font-size:24px}.subtitle{font-size:11px;letter-spacing:.6px}.overview-index,.section-index{font-size:9px;letter-spacing:.6px}.score{font-size:70px}.diagnosis h3{font-size:20px}.strategy-verdict p{font-size:17px}.footer{font-size:8px}}
+/* 阅读字号：正文以14px为基准，辅助信息不低于10px */
+body{font-size:14px}
+.rail-nav a{font-size:13px;line-height:1.55}.rail-foot{font-size:10px;line-height:1.8}
+.meta{font-size:13px}.promise{font-size:13px}.promise small{font-size:10px}.category-notice{font-size:13px}
+.eyebrow{font-size:11px}.subtitle{font-size:15px}.overview-index,.section-index{font-size:11px}.section-label,.overview>.section .section-label{font-size:12px}
+.score-note{font-size:12px}.diagnosis .tag{font-size:11px}.diagnosis p{font-size:15px}.benchmark h3{font-size:18px}.benchmark .big{font-size:13px}.benchmark p{font-size:14px}.rank-captions{font-size:11px}
+.panel-head h3{font-size:21px}.panel-head p{font-size:13px}.platform-table{font-size:14px}.level-name{font-size:14px}.level-copy b{font-size:14px}.level-copy span{font-size:12px;line-height:1.6}
+.strategy-verdict small,.gap small,.strategy-card>small,.contact-kicker{font-size:12px}.strategy-verdict p{font-size:20px}.gap h4{font-size:21px}.gap p{font-size:14px}.brand-chips span{font-size:12px}
+.decision-point small{font-size:12px}.decision-point b{font-size:14px}.decision-point p{font-size:13px}.strategy-card>h4{font-size:19px}.prescription b{font-size:14px}.prescription p{font-size:13px}.prescription-detail{grid-template-columns:62px minmax(0,1fr);gap:10px}.prescription-detail em{font-size:12px;line-height:1.65}.prescription-detail span{font-size:13px;line-height:1.65}
+.action h4{font-size:17px}.action p{font-size:14px}.action-standard{gap:10px;padding:14px 0}.action-standard>div{grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}.action-standard small{font-size:13px;line-height:1.65}.action-standard span{font-size:14px;line-height:1.65}.action-metrics{gap:22px;padding-top:7px}.metric small{font-size:12px}.metric b{font-size:18px}.metric-wide b{font-size:14px;line-height:1.55}
+.evidence-meta{font-size:11px}.evidence-status{font-size:12px}.qa b{font-size:12px}.qa p{font-size:14px}.history-note{font-size:12px}.method-copy ol{font-size:14px;line-height:1.9}.method-stat small{font-size:12px}.method-caveat{font-size:12px}.retest-item small{font-size:12px}.retest-item b{font-size:16px}.retest-item p{font-size:13px}
+.contact-copy>p{font-size:14px}.contact-services span{font-size:13px}.contact-company{font-size:12px}.contact-qr small{font-size:12px}.footer{font-size:10px}.toolbar a,.toolbar button{font-size:12px}
+@media(max-width:640px){
+ .rail-nav a{font-size:12px}.meta{font-size:12px}.category-notice{font-size:12px}.eyebrow{font-size:10px}.hero h1{font-size:32px}.hero h1 em{font-size:26px}.subtitle{font-size:12px}.overview-index,.section-index{font-size:10px}.section-label,.overview>.section .section-label{font-size:11px}
+ .score-note{font-size:10px}.diagnosis .tag{font-size:10px}.diagnosis p{font-size:14px}.benchmark h3{font-size:17px}.benchmark .big{font-size:12px}.benchmark p{font-size:13px}.rank-captions{font-size:10px}
+ .panel-head h3{font-size:18px}.panel-head p{font-size:13px}.platform-table{font-size:12px}.level-name{font-size:12px}.level-copy b{font-size:13px}.level-copy span{font-size:12px}
+ .strategy-verdict p{font-size:19px}.gap p,.action p,.qa p,.method-copy ol,.contact-copy>p{font-size:14px}.decision-point b{font-size:14px}.decision-point p,.prescription p,.retest-item p{font-size:13px}.evidence-meta{font-size:11px}.evidence-status,.history-note{font-size:12px}.footer{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div class="report">
+<aside class="rail">
+  <div class="rail-brand">GEO 检测<br>可见性报告<small>商家专属诊断</small></div>
+  <div class="rail-rule"></div>
+  <nav class="rail-nav">
+    <a class="active" href="#overview"><span>01</span>决策摘要</a>
+    <a href="#platforms"><span>02</span>核心发现</a>
+    <a href="#evidence"><span>03</span>证据审计</a>
+    <a href="#method"><span>04</span>评估方法</a>
+    <a href="#strategy"><span>05</span>专属策略</a>
+    <a href="#actions"><span>06</span>30天行动</a>
+    <a href="#retest"><span>07</span>复测闭环</a>
+    <a href="#contact"><span>08</span>联系顾问</a>
+  </nav>
+  <div class="rail-foot">品牌认知 · 区域推荐<br>消费场景 · 决策建议<br><br>商家专属 · 2026</div>
+</aside>
+<main class="main">
+  <nav class="mobile-report-nav" aria-label="报告章节导航"><a class="active" href="#overview">摘要</a><a href="#platforms">发现</a><a href="#evidence">证据</a><a href="#method">方法</a><a href="#strategy">策略</a><a href="#actions">行动</a><a href="#retest">复测</a><a href="#contact">联系</a></nav>
+  <header class="identity">
+    <div><div class="edition">商家专属可见性诊断</div><h2>{{BRAND}}</h2><div class="meta"><span><b>{{LOCATION_DISPLAY}}</b></span><span>评估日期：{{CREATED_AT}}</span><span>档案编号：{{REPORT_ID}}</span></div></div>
+    <div class="promise">品牌AI可发现性<br>与增长决策建议<small>供商家负责人决策参考</small></div>
+  </header>
+  <section class="hero" id="overview">
+    <div class="eyebrow">品牌AI可见性诊断</div>
+    <h1><em>GEO AI</em> 可见性策略报告</h1>
+    <div class="subtitle">品牌在AI搜索与推荐场景中的可发现性、可信度与增长路径</div>
+    <div class="overview-index">01 · 决策摘要</div>
+    <div class="overview">
+      <div class="section">
+        <div class="section-label">{{SCORE_LABEL}} · 满分100</div>
+        <div class="score-block"><div class="score">{{SCORE}}</div><div class="score-unit">/100</div></div>
+        <div class="score-bar"><i></i></div><div class="score-note"><span>{{SCORE_NOTE}}</span><span>{{GRADE}}</span></div>
+      </div>
+      <div class="diagnosis"><div class="tag">核心判断</div><h3>在AI决策场景中，<br><strong>{{HEADLINE}}</strong></h3><p>{{DIAGNOSIS}}</p></div>
+      <div class="benchmark"><h3>AI可发现性等级</h3><div class="big">当前等级<b>{{VISIBILITY_BAND}}</b></div><p>结论基于本次标准化真实样本，不引用虚构行业排名。样本覆盖等级：{{CONFIDENCE}}。</p><div class="rank-line"><i></i><b></b></div><div class="rank-captions"><span>认知空白</span><span>有效可见</span><span>优势可见</span></div></div>
+    </div>
+  </section>
+  <div class="evidence-grid">
+    <section class="panel" id="platforms"><div class="section-index">02 · 核心发现</div><div class="panel-head"><h3>主流AI认知表现</h3><p>是否进入品牌认知与推荐决策链路</p></div>
+      <table class="platform-table"><thead><tr><th>检测样本</th><th>认知状态</th><th>有效样本覆盖</th></tr></thead><tbody>{{PLATFORM_ROWS}}</tbody></table>
+    </section>
+    <section class="panel" id="levels"><div class="section-index">02-2 · 认知层级</div><div class="panel-head"><h3>品牌认知层级诊断</h3><p>从被识别到被优先推荐的完整链路</p></div>
+      <div class="levels">
+        <div class="level {{L4_CLASS}}"><div class="level-no">04</div><div class="level-name">品牌问</div><div class="level-copy"><b>{{L4_TITLE}}</b><span>当用户直接询问品牌名称时，AI是否能返回真实、有效的门店信息。</span></div></div>
+        <div class="level {{L3_CLASS}}"><div class="level-no">03</div><div class="level-name">区域问</div><div class="level-copy"><b>{{L3_TITLE}}</b><span>当用户搜索“{{CITY}}{{DISTRICT}}{{INDUSTRY}}推荐”时，是否进入答案名单。</span></div></div>
+        <div class="level {{L2_CLASS}}"><div class="level-no">02</div><div class="level-name">场景问</div><div class="level-copy"><b>{{L2_TITLE}}</b><span>当顾客关注口碑、性价比、丰富度和体验时，是否进入推荐名单。</span></div></div>
+        <div class="level {{L1_CLASS}}"><div class="level-no">01</div><div class="level-name">大盘问</div><div class="level-copy"><b>{{L1_TITLE}}</b><span>当顾客直接询问该行业优先推荐品牌时，是否进入自然推荐名单。</span></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="evidence-section" id="evidence"><div class="section-index">03 · 证据审计</div><div class="panel-head"><h3>顾客问题与AI原始回答</h3><p>每个问题均保留当次模型回答，可逐条查看和复核</p></div><div class="evidence-list">{{EVIDENCE_CARDS}}</div></section>
+  <section class="section"><div class="section-index">补充诊断</div><div class="panel-head"><h3>经营信息与可见性质量</h3><p>以下维度用于辅助判断，不额外改变本次总分</p></div><div class="dimension-grid">{{DIMENSION_CARDS}}</div></section>
+  <section class="method-section" id="method"><div class="section-index">04 · 评分方法</div><div class="panel-head"><h3>可见性评分方法</h3><p>采用透明、可复核的统一评价口径</p></div><div class="method-grid"><div class="method-copy"><h4>标准化评估规则</h4><ol><li>由当前接入的主流大语言模型完成标准化测试，不使用预设答案或人工补写结果。</li><li>推荐类样本按名单位置计分：第1名100分，此后每下降一名减10分，未出现计0分。</li><li>{{METHOD_SCORE_RULE}}</li><li>报告结论反映本次检测时点的代表性样本表现，不外推为全部AI平台或全行业份额。</li></ol></div><div class="method-stats"><div class="method-stat"><small>已完成样本</small><b>{{SAMPLE_COUNT}}</b></div><div class="method-stat"><small>计分样本</small><b>{{RANKING_SAMPLE_COUNT}}</b></div><div class="method-stat"><small>结论置信度</small><b>{{CONFIDENCE}}</b></div><div class="method-stat"><small>检测口径</small><b>主流AI</b></div><div class="method-caveat">置信度表示样本覆盖程度，不代表统计学意义上的全行业置信区间。</div></div></div></section>
+  <section class="strategy-section" id="strategy"><div class="section-index">05 · 专属增长处方</div><div class="panel-head"><h3>基于本次证据的一店一策</h3><p>每项判断均对应本次样本，并设定可检查的交付标准</p></div>
+    <div class="strategy-lead"><div class="strategy-verdict"><small>策略结论</small><p>{{ADVISORY_VERDICT}}</p></div><div class="gap"><small>样本中的竞争差距</small><h4>{{GAP_TITLE}}</h4><p>{{GAP_DETAIL}}</p><div class="brand-chips">{{OBSERVED_BRANDS}}</div></div></div>
+    <div class="decision-grid">{{DECISION_POINTS}}</div>
+    <div class="strategy-grid"><div class="strategy-card"><small>信息缺口</small><h4>建议补齐的公开信息</h4>{{MISSING_FIELDS}}</div><div class="strategy-card"><small>信源优先级</small><h4>优先经营的信源阵地</h4>{{PLATFORM_PRIORITIES}}</div><div class="strategy-card"><small>内容建议</small><h4>可直接执行的内容选题</h4>{{CONTENT_IDEAS}}</div></div>
+  </section>
+  <section class="actions" id="actions"><div class="section-index">06 · 关键行动</div><div class="panel-head"><h3>30天交付与验收计划</h3><p>每项行动包含交付物、完成标准和复测指标</p></div>
+    <div class="action-list">{{ACTION_CARDS}}</div>
+  </section>
+  <section class="retest-section" id="retest"><div class="section-index">07 · 复测闭环</div><div class="panel-head"><h3>30天验证周期</h3><p>以同口径复测验证行动效果，形成持续增长证据</p></div><div class="retest-grid"><div class="retest-item"><small>第一阶段 · 锁定基线</small><b>锁定本期基线</b><p>保留本次问句、响应、样本口径与时间，作为后续比较基准。</p></div><div class="retest-item"><small>第二阶段 · 完成整改</small><b>完成重点整改</b><p>按P0/P1清单提交链接或截图，记录每一项实际完成情况。</p></div><div class="retest-item"><small>第三阶段 · 同口径复测</small><b>30天同口径复测</b><p>使用相同问题再次检测，对比分数、提及次数、排名与响应变化。</p></div></div></section>
+  <section class="contact-section" id="contact">
+    <div class="contact-copy"><div class="contact-kicker">GEO 检测 · 专属顾问服务</div><h3>需要进一步解读这份报告？</h3><p>添加企业微信，可预约报告解读、优化路径梳理与后续复检规划。沟通将围绕本报告中的真实样本、证据差距和行动优先级展开。</p><div class="contact-services"><span>报告结论解读</span><span>品牌信源优化</span><span>30天复检规划</span></div><div class="contact-company">GEO 检测 · 个人项目</div></div>
+    <a class="contact-qr" href="/assets/contact-wecom-qr.png" target="_blank" rel="noopener"><img src="/assets/contact-wecom-qr.png" alt="GEO 检测 企业微信二维码"><small>扫码添加企业微信</small></a>
+  </section>
+  <footer class="footer"><span>本报告专供{{BRAND}}内部参考 · {{CITY}}{{DISTRICT}}</span><span>基于本次主流AI代表性样本生成，不等同于全部平台独立检测</span><span>GEO 检测 · 商家可见性诊断</span></footer>
+</main>
+</div>
+<div class="toolbar"><a href="/check">返回检测</a><button class="primary" onclick="window.print()">打印 / 保存报告</button></div>
+<script>
+  (() => {
+    const links = Array.from(document.querySelectorAll('.rail-nav a[href^="#"], .mobile-report-nav a[href^="#"]'));
+    const chapters = links
+      .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+      .filter(item => item.section);
+
+    const setActive = (id) => {
+      links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+    };
+
+    links.forEach(link => {
+      link.addEventListener('click', () => setActive(link.getAttribute('href').slice(1)));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) setActive(visible.target.id);
+    }, { rootMargin: '-16% 0px -62% 0px', threshold: 0.01 });
+
+    chapters.forEach(({ section }) => observer.observe(section));
+  })();
+</script>
+</body>
+</html>

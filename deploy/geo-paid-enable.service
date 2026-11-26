@@ -1,0 +1,8 @@
+[Unit]
+Description=Enable GEO paid detection at launch time
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/geo-enable-paid-detection
