@@ -108,12 +108,12 @@ class DoubaoSearchClientTests(unittest.TestCase):
             {
                 "title": "大家乐KTV(金鼎广场店) | 山东省青岛市黄岛区井冈山路198号利群金鼎广场3F(一楼专用电梯直达) 休闲玩乐",
                 "url": "https://www.amap.com/place/one",
-                "snippet": "地址：山东省青岛市黄岛区井冈山路198号利群金鼎广场3F 电话：0532-66061998 类型：KTV",
+                "snippet": "地址：山东省青岛市黄岛区井冈山路198号利群金鼎广场3F 电话：0532-12345678 类型：KTV",
             },
             {
-                "title": "大家乐KTV(融创店) 青岛市黄岛区 | 青岛市黄岛区滨海大道2777号融创茂F1层 | 0532-66061998",
+                "title": "大家乐KTV(融创店) 青岛市黄岛区 | 青岛市黄岛区滨海大道2777号融创茂F1层 | 0532-12345678",
                 "url": "https://www.amap.com/place/three",
-                "snippet": "地址：青岛市黄岛区滨海大道2777号融创茂F1层 电话：0532-66061998",
+                "snippet": "地址：青岛市黄岛区滨海大道2777号融创茂F1层 电话：0532-12345678",
             },
             {
                 "title": "[大家乐KTV]详细 | 青岛市黄岛区东岳东路与阅武路交叉路口往东约220米 | 13800000000",
@@ -130,7 +130,7 @@ class DoubaoSearchClientTests(unittest.TestCase):
             "山东省青岛市黄岛区井冈山路198号利群金鼎广场3F",
             candidates[0]["address"],
         )
-        self.assertEqual("0532-66061998", candidates[0]["store_phone"])
+        self.assertEqual("0532-12345678", candidates[0]["store_phone"])
         self.assertEqual("大家乐KTV(融创店)", candidates[1]["storefront_name"])
         self.assertEqual("大家乐KTV", candidates[2]["storefront_name"])
         self.assertEqual("13800000000", candidates[2]["store_phone"])
@@ -179,7 +179,7 @@ class DoubaoSearchClientTests(unittest.TestCase):
             "url": "https://map.360.cn/place/starbucks-huangdao",
             "snippet": (
                 "地址：青岛市黄岛区黄岛经济技术开发区长江中路419号 "
-                "具体位置 电话：0532-86996530"
+                "具体位置 电话：0532-12345678"
             ),
         }]
 
@@ -197,7 +197,7 @@ class DoubaoSearchClientTests(unittest.TestCase):
             {
                 "title": "大家乐KTV(融创店)(青岛市黄岛区)地址电话-Amap",
                 "url": "https://www.amap.com/place/B0LRHS8BD2",
-                "snippet": "大家乐KTV(融创店) 地址: 青岛市黄岛区滨海大道2777号融创茂F1层 电话: 0532-66061998 类型: KTV",
+                "snippet": "大家乐KTV(融创店) 地址: 青岛市黄岛区滨海大道2777号融创茂F1层 电话: 0532-12345678 类型: KTV",
             },
             {
                 "title": "duplicate",
@@ -221,7 +221,7 @@ class DoubaoSearchClientTests(unittest.TestCase):
         self.assertEqual(1, len(candidates))
         self.assertEqual("大家乐KTV(融创店)", candidates[0]["storefront_name"])
         self.assertEqual("青岛市黄岛区滨海大道2777号融创茂F1层", candidates[0]["address"])
-        self.assertEqual("0532-66061998", candidates[0]["store_phone"])
+        self.assertEqual("0532-12345678", candidates[0]["store_phone"])
         self.assertEqual("https://www.amap.com/place/B0LRHS8BD2", candidates[0]["platform_url"])
 
     def test_candidate_list_is_capped_at_four(self):
