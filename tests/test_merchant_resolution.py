@@ -72,7 +72,7 @@ class MerchantResolutionTests(unittest.IsolatedAsyncioTestCase):
                 "content": (
                     "招牌简称：大家乐KTV（黄岛家佳源店）\n"
                     "详细地址：山东省青岛市黄岛区长江中路308号B1层B1008号\n"
-                    "联系电话：0532-88235556\n"
+                    "联系电话：0532-12345678\n"
                     "平台链接：无\n"
                     "来源：无\n"
                     "同店依据：名称、区县和道路一致"
@@ -90,7 +90,7 @@ class MerchantResolutionTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual("verified", result["status"])
         self.assertEqual("山东省青岛市黄岛区长江中路308号B1层B1008号", result["address"])
-        self.assertEqual("0532-88235556", result["store_phone"])
+        self.assertEqual("0532-12345678", result["store_phone"])
         self.assertEqual("https://www.amap.com/place/example", result["source"])
 
     async def test_lookup_failure_returns_same_safe_fallback(self):
