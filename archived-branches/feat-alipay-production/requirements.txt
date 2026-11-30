@@ -1,6 +1,0 @@
-fastapi
-uvicorn
-python-dotenv
-qrcode
-cryptography
-alibabacloud_dysmsapi20170525
